@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SynthEscape Tournament</title>
+  <title>SynthEscape Contest</title>
   <style>
     /* SynthEscape assets, embedded so the page needs nothing else to load:
        Rocket Rinder (titles, buttons), ThaleahFat (body text), the title
@@ -19,6 +19,7 @@
       --text: #dfe1f2;
       --lilac: #ba9ed7;
       --yellow: #ffe066;
+      --green: #39ff14;         /* YES, SUBMIT */
       --panel: rgba(0, 0, 0, 0.78);
       /* Black outline on all text, like the in-game labels. */
       --outline: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
@@ -100,6 +101,12 @@
     }
     .btn:hover, .btn:focus-visible, .btn:active { color: var(--cyan-hot); filter: drop-shadow(0 0 8px rgba(18, 255, 255, 0.55)); outline: none; }
     .btn.primary { color: var(--cyan-hot); }
+    /* YES, SUBMIT in neon green. */
+    #send, #send:hover, #send:focus-visible, #send:active { color: var(--green); }
+    #send:hover, #send:focus-visible, #send:active { filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.55)); }
+    .wishlist { text-align: center; margin-top: 26px; font-family: "Rocket Rinder", sans-serif; font-size: 24px; letter-spacing: 1px; }
+    .wishlist a { color: var(--yellow); text-shadow: var(--outline); }
+    .wishlist a:hover, .wishlist a:focus-visible { color: var(--cyan-hot); }
     .btn:disabled { opacity: 0.45; cursor: default; filter: none; }
 
     .confirm-email { font-size: 30px; color: var(--yellow); word-break: break-all; margin: 8px 0 2px; }
@@ -152,18 +159,20 @@
         <!-- Step 3: done -->
         <div id="step-done" class="hidden">
           <p class="big">Score submitted. Good luck!</p>
-          <p>Top 10 get a free copy of the game, top 3 get their names in the credits.</p>
+          <p>Top 10 get a free copy of the game, a medal and their name in the credits.</p>
         </div>
 
         <div class="error" id="error"></div>
 
         <div class="note">
-          MAGFest attendees only.<br>
-          Winners will be asked for a photo of their badge to claim prizes.<br>
-          Tournament ends 1/10 at 12PM ET.<br><br>
+          MAGFest attendees only.<br><br>
+          Winners will be asked for a photo of their badge to claim prizes.<br><br>
+          Contest ends 1/10 at 12PM ET.<br><br>
           Thanks for entering!
         </div>
       </div>
+
+      <p class="wishlist"><a href="https://store.steampowered.com/app/4272330/SynthEscape/" target="_blank" rel="noopener">Wishlist SynthEscape on Steam</a></p>
 
     </div>
     <svg class="outline" id="outline"><polygon id="edge"></polygon><polygon class="tab" id="tab"></polygon></svg>
@@ -207,7 +216,7 @@
 
     async function load() {
       if (!query) {
-        say('Scan the QR code at the end of a tournament run to submit a score.');
+        say('Scan the QR code at the end of a Contest Mode run to submit a score.');
         return;
       }
       try {
